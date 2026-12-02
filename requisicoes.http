@@ -1,0 +1,33 @@
+@base = http://127.0.0.1:8000
+@isbn = 9780980200447
+
+### Cadastrar livro — 201
+POST {{base}}/livros
+Content-Type: application/json
+
+{
+  "isbn": "{{isbn}}",
+  "nota": 9,
+  "comentario": "Leitura recomendada."
+}
+
+### Listar livros — 200
+GET {{base}}/livros
+
+### Repetir o cadastro antes de remover — 409
+POST {{base}}/livros
+Content-Type: application/json
+
+{"isbn": "{{isbn}}"}
+
+### Enviar ISBN inválido — 400
+POST {{base}}/livros
+Content-Type: application/json
+
+{"isbn": "123"}
+
+### Remover livro — 204
+DELETE {{base}}/livros/{{isbn}}
+
+### Tentar remover novamente — 404
+DELETE {{base}}/livros/{{isbn}}
